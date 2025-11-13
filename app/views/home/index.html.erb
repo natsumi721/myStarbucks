@@ -1,0 +1,43 @@
+<div class="random-selector">
+  <div class="header">
+    <h1>☕ my Starbucks ~Find your next favorite drink~</h1>
+    <p>たまには冒険はいかが？</p>
+  </div>
+  <div class="temperature-buttons">
+    <div class="button-container">
+      <%= link_to random_drinks_path(temperature: "ice"), 
+                  method: :get, 
+                  class: "temp-button ice-button",
+                  data: { 
+                    controller: "transition",  
+                    action: "click->transition#shine" 
+                  } do %>
+        <div class="button-icon">🧊</div>
+        <div class="button-text">
+          <h2>cold drink</h2>
+        </div>
+  
+      <% end %>
+    </div>
+    
+    <div class="button-container">
+      <%= link_to random_drinks_path(temperature: "hot"), 
+            method: :get, 
+            class: "temp-button hot-button",
+            data: { 
+              controller: "transition",
+              action: "click->transition#shine" 
+            } do %>
+
+        <div class="button-icon">☕</div>
+        <div class="button-text">
+          <h2>hot drink</h2>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  
+  <div class="description">
+    <p>あなたにぴったりのドリンクをランダムで選びます！</p>
+  </div>
+</div>
